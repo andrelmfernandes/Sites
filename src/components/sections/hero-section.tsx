@@ -1,5 +1,6 @@
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
+import Image from 'next/image';
 
 export function HeroSection() {
   const whatsappMessage = encodeURIComponent('Olá! Tenho uma dúvida sobre os serviços da PrayTech.');
@@ -12,6 +13,15 @@ export function HeroSection() {
         style={{ backgroundImage: 'url(https://www.transparenttextures.com/patterns/circuit-board.png)' }}
       ></div>
       <div className="container mx-auto text-center relative z-10">
+        <div className="flex justify-center mb-8">
+            <Image 
+                src="/logo.png" 
+                alt="PrayTech Logo" 
+                width={100} 
+                height={100} 
+                className="animate-float" 
+            />
+        </div>
         <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight leading-tight mb-4 animate-fade-in-down">
           Inovação Digital que Impulsiona Seu Negócio
         </h1>
