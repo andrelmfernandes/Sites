@@ -22,7 +22,7 @@ export function HeroSection() {
           <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90 transition-transform hover:scale-105">
             <Link href="/services">Nossos Serviços</Link>
           </Button>
-          <Button asChild size="lg" variant="outline" className="border-primary-foreground bg-transparent text-primary-foreground hover:bg-primary-foreground/10 transition-transform hover:scale-105">
+          <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90 transition-transform hover:scale-105">
             <Link href={whatsappUrl} target="_blank">Fale Conosco</Link>
           </Button>
         </div>
