@@ -111,7 +111,12 @@ export default {
         'float': {
             '0%, 100%': { transform: 'translateY(0)' },
             '50%': { transform: 'translateY(-15px)' },
-        }
+        },
+        'draw': {
+          'to': {
+            strokeDashoffset: '0',
+          },
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
@@ -119,6 +124,7 @@ export default {
         'fade-in-down': 'fade-in-down 0.5s ease-out',
         'fade-in-up': 'fade-in-up 0.5s ease-out',
         'float': 'float 3s ease-in-out infinite',
+        'draw': 'draw 1.5s ease-in-out forwards infinite',
       },
     },
   },
