@@ -1,8 +1,4 @@
-import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { products } from '@/lib/content';
-import { Button } from '@/components/ui/button';
 
 export default function AboutPage() {
   return (
@@ -46,38 +42,8 @@ export default function AboutPage() {
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold">Conheça Nossos Produtos</h2>
             <p className="text-lg text-muted-foreground mt-2 max-w-2xl mx-auto">
-              Soluções robustas e comercialmente viáveis para impulsionar o seu negócio.
+              Em Atualização.
             </p>
-          </div>
-          <div className="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {products.map((product) => {
-              const productImage = PlaceHolderImages.find(p => p.id === product.image);
-              return (
-                <Card key={product.name} className="flex flex-col text-left">
-                  <CardHeader>
-                    {productImage && (
-                       <Image
-                        src={productImage.imageUrl}
-                        alt={`Imagem de ${product.name}`}
-                        width={400}
-                        height={225}
-                        className="w-full h-auto rounded-md mb-4 object-cover aspect-video"
-                        data-ai-hint={productImage.imageHint}
-                      />
-                    )}
-                    <CardTitle>{product.name}</CardTitle>
-                  </CardHeader>
-                  <CardContent className="flex-grow flex flex-col">
-                    <p className="text-muted-foreground flex-grow">{product.description}</p>
-                    <Button asChild className="mt-4 w-full">
-                        <a href={product.link} target="_blank" rel="noopener noreferrer">
-                            Saiba Mais
-                        </a>
-                    </Button>
-                  </CardContent>
-                </Card>
-              );
-            })}
           </div>
         </div>
       </section>
