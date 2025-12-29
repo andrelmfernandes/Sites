@@ -1,0 +1,29 @@
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
+
+export function HeroSection() {
+  return (
+    <section className="relative bg-primary text-primary-foreground py-20 md:py-32">
+      <div
+        className="absolute inset-0 bg-cover bg-center opacity-10"
+        style={{ backgroundImage: 'url(https://www.transparenttextures.com/patterns/circuit-board.png)' }}
+      ></div>
+      <div className="container mx-auto text-center relative z-10">
+        <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight leading-tight mb-4 animate-fade-in-down">
+          Inovação Digital que Impulsiona Seu Negócio
+        </h1>
+        <p className="text-lg md:text-xl text-primary-foreground/80 max-w-3xl mx-auto mb-8">
+          Na PrayTech, transformamos ideias em soluções de tecnologia poderosas. Combinamos estratégia, design e engenharia para criar produtos digitais que resolvem desafios complexos e geram resultados reais.
+        </p>
+        <div className="flex justify-center gap-4">
+          <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90 transition-transform hover:scale-105">
+            <Link href="/services">Nossos Serviços</Link>
+          </Button>
+          <Button asChild size="lg" variant="outline" className="border-primary-foreground/50 text-primary-foreground hover:bg-primary-foreground/10 transition-transform hover:scale-105">
+            <Link href="/contact">Fale Conosco</Link>
+          </Button>
+        </div>
+      </div>
+    </section>
+  );
+}

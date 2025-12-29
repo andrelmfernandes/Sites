@@ -1,0 +1,76 @@
+import type { LucideIcon } from 'lucide-react';
+import { Code, Cloud, Database, BrainCircuit, ShieldCheck, BarChart } from 'lucide-react';
+
+export interface Service {
+  icon: LucideIcon;
+  title: string;
+  description: string;
+  details: string;
+}
+
+export const services: Service[] = [
+  {
+    icon: Code,
+    title: 'Desenvolvimento de Software Sob Medida',
+    description: 'Criamos soluções de software personalizadas para atender às suas necessidades de negócios exclusivas.',
+    details: 'Nossa equipe de desenvolvedores experientes trabalha em estreita colaboração com você para entender seus desafios e criar software robusto, escalável e seguro que impulsiona o crescimento. Usamos as tecnologias mais recentes para garantir que sua solução seja preparada para o futuro.',
+  },
+  {
+    icon: Cloud,
+    title: 'Soluções em Nuvem',
+    description: 'Ajudamos você a migrar, gerenciar e otimizar sua infraestrutura na nuvem.',
+    details: 'Seja AWS, Google Cloud ou Azure, nossos especialistas em nuvem podem projetar uma estratégia de nuvem que maximize o desempenho e minimize os custos. Oferecemos serviços de migração, gerenciamento de infraestrutura e otimização de custos.',
+  },
+  {
+    icon: BrainCircuit,
+    title: 'Inteligência Artificial e Machine Learning',
+    description: 'Implemente o poder da IA para obter insights e automatizar processos.',
+    details: 'Desde a análise preditiva até o processamento de linguagem natural, ajudamos você a aproveitar a IA para tomar decisões mais inteligentes, automatizar tarefas repetitivas e criar experiências de cliente personalizadas. Nossas soluções de ML são adaptadas aos seus dados e objetivos de negócios.',
+  },
+  {
+    icon: Database,
+    title: 'Análise e Visualização de Dados',
+    description: 'Transforme seus dados brutos em insights acionáveis com nossos especialistas.',
+    details: 'Ajudamos você a coletar, processar e analisar grandes volumes de dados. Nossos especialistas em visualização criam dashboards interativos e relatórios que tornam os dados complexos fáceis de entender, capacitando sua equipe a tomar decisões baseadas em dados.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Consultoria em Cibersegurança',
+    description: 'Proteja seus ativos digitais com nossas abrangentes avaliações de segurança.',
+    details: 'No cenário digital de hoje, a segurança é primordial. Realizamos auditorias de segurança completas, testes de penetração e desenvolvemos estratégias de segurança robustas para proteger sua empresa contra ameaças cibernéticas.',
+  },
+  {
+    icon: BarChart,
+    title: 'Estratégia de Transformação Digital',
+    description: 'Guiamos sua empresa através da jornada de transformação digital.',
+    details: 'A transformação digital é mais do que apenas tecnologia; é sobre re-imaginar seu negócio. Trabalhamos com você para desenvolver um roteiro estratégico que integra tecnologia, processos e pessoas para impulsionar a inovação e a vantagem competitiva.',
+  },
+];
+
+export interface TeamMember {
+  name: string;
+  role: string;
+  image: string;
+  bio: string;
+}
+
+export const teamMembers: TeamMember[] = [
+  {
+    name: 'João Silva',
+    role: 'CEO & Fundador',
+    image: 'team-member-1',
+    bio: 'Com mais de 15 anos de experiência na indústria de tecnologia, João fundou a PrayTech com a visão de criar soluções inovadoras que resolvem problemas de negócios do mundo real. Sua paixão é ajudar as empresas a prosperar na era digital.',
+  },
+  {
+    name: 'Maria Oliveira',
+    role: 'Diretora de Tecnologia (CTO)',
+    image: 'team-member-2',
+    bio: 'Maria é a mente brilhante por trás de nossa excelência técnica. Com um profundo conhecimento em arquitetura de nuvem e IA, ela lidera nossa equipe de desenvolvimento para criar produtos de ponta que são escaláveis e seguros.',
+  },
+  {
+    name: 'Carlos Pereira',
+    role: 'Chefe de Produto',
+    image: 'team-member-3',
+    bio: 'Carlos é especialista em traduzir as necessidades do cliente em produtos de tecnologia incríveis. Ele garante que cada solução que entregamos não seja apenas tecnicamente sólida, mas também intuitiva e focada no usuário.',
+  },
+];
