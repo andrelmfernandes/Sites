@@ -49,7 +49,7 @@ export function Header() {
       target={isExternal ? '_blank' : undefined}
       onClick={() => setIsMobileMenuOpen(false)}
       className={cn(
-        'transition-colors hover:text-primary',
+        'transition-colors hover:text-primary font-medium',
         pathname === href && !isExternal ? 'text-primary font-semibold' : 'text-foreground/80'
       )}
     >
@@ -73,8 +73,8 @@ export function Header() {
             </nav>
 
             <div className="hidden md:flex">
-                <Button asChild variant="outline" size="sm">
-                    <Link href="https://wa.me/5511996451315" target="_blank">
+                <Button asChild variant="outline" size="sm" className="shadow-md">
+                    <Link href={whatsappUrl} target="_blank">
                         <WhatsAppIcon className="h-4 w-4 mr-2" />
                         WhatsApp
                     </Link>
@@ -102,7 +102,7 @@ export function Header() {
               ))}
               <div className="pt-4">
                 <Button asChild variant="outline" className="w-full">
-                    <Link href="https://wa.me/5511996451315" target="_blank">
+                    <Link href={whatsappUrl} target="_blank">
                         <WhatsAppIcon className="h-4 w-4 mr-2" />
                         WhatsApp
                     </Link>
