@@ -1,3 +1,5 @@
+'use client';
+
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -14,14 +16,14 @@ export function HeroSection() {
         style={{ backgroundImage: 'url(https://www.transparenttextures.com/patterns/circuit-board.png)' }}
       ></div>
       <div className="container mx-auto text-center relative z-10 px-4">
-        <div className="relative flex justify-center mb-6 h-[150px] md:h-[200px]">
+        <div className="relative flex justify-center items-center mb-6 h-[250px] md:h-[300px]">
             <EnergyLines className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] md:w-[400px] md:h-[400px] text-accent" />
             <Image 
                 src="/logo.png" 
                 alt="PrayTech Logo" 
                 width={200} 
                 height={200} 
-                className="animate-float w-[150px] h-auto md:w-[200px] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" 
+                className="animate-float w-[150px] h-auto md:w-[200px] z-10" 
             />
         </div>
         <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight mb-4 animate-fade-in-down">
