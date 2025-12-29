@@ -47,6 +47,34 @@ export const services: Service[] = [
   },
 ];
 
+export interface Product {
+    name: string;
+    description: string;
+    image: string;
+    link: string;
+}
+
+export const products: Product[] = [
+    {
+        name: "Pray-Analitycs",
+        description: "Plataforma de análise de dados para varejo que oferece insights em tempo real sobre vendas, estoque e comportamento do cliente.",
+        image: "product-1",
+        link: "#"
+    },
+    {
+        name: "Pray-Forms",
+        description: "Crie formulários inteligentes e personalizados para sua empresa, para pesquisas e muito mais.",
+        image: "product-2",
+        link: "#"
+    },
+    {
+        name: "Pray-IA",
+        description: "Solução de assistente virtual com IA para atendimento ao cliente, totalmente personalizável e integrado com seus sistemas.",
+        image: "product-3",
+        link: "#"
+    }
+]
+
 export interface TeamMember {
   name: string;
   role: string;

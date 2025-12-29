@@ -47,6 +47,24 @@
       "description": "Image for the about us section",
       "imageUrl": "https://images.unsplash.com/photo-1543269865-cbf427effbad?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx0ZWFtJTIwY29sbGFib3JhdGlvbnxlbnwwfHx8fDE3NjY5NzU4NDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "team collaboration"
+    },
+    {
+      "id": "product-1",
+      "description": "Image for a product about data analytics",
+      "imageUrl": "https://images.unsplash.com/photo-1666875753105-c63a6f3bdc86?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkYXRhJTIwYW5hbHl0aWNzfGVufDB8fHx8MTc2Njk3MzM5MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "data analytics"
+    },
+    {
+      "id": "product-2",
+      "description": "Image for a product about intelligent forms",
+      "imageUrl": "https://images.unsplash.com/photo-1657279030085-9e9d56019161?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8ZGlnaXRhbCUyMGZvcm18ZW58MHx8fHwxNzY2OTkxMDYyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "digital form"
+    },
+    {
+      "id": "product-3",
+      "description": "Image for a product about AI virtual assistant",
+      "imageUrl": "https://images.unsplash.com/photo-1694903110330-cc64b7e1d21d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxBSSUyMGFzc2lzdGFudHxlbnwwfHx8fDE3NjcwMDgyNzl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "AI assistant"
     }
   ]
 }

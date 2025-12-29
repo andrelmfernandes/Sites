@@ -1,7 +1,8 @@
 import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { teamMembers } from '@/lib/content';
+import { products } from '@/lib/content';
+import { Button } from '@/components/ui/button';
 
 export default function AboutPage() {
   return (
@@ -10,7 +11,7 @@ export default function AboutPage() {
         <div className="container mx-auto text-center px-4">
           <h1 className="text-4xl md:text-5xl font-bold">Nossa História</h1>
           <p className="mt-4 text-lg md:text-xl max-w-3xl mx-auto text-primary-foreground/80">
-            Conheça a equipe e a jornada que fazem da PrayTech um parceiro de tecnologia confiável e inovador.
+            Conheça a jornada que faz da PrayTech um parceiro de tecnologia confiável e inovador.
           </p>
         </div>
       </section>
@@ -43,32 +44,36 @@ export default function AboutPage() {
       <section className="py-20 md:py-28 bg-card">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold">Conheça Nossa Equipe</h2>
+            <h2 className="text-3xl md:text-4xl font-bold">Conheça Nossos Produtos</h2>
             <p className="text-lg text-muted-foreground mt-2 max-w-2xl mx-auto">
-              As mentes brilhantes por trás da nossa inovação.
+              Soluções robustas e comercialmente viáveis para impulsionar o seu negócio.
             </p>
           </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {teamMembers.map((member) => {
-              const memberImage = PlaceHolderImages.find(p => p.id === member.image);
+          <div className="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {products.map((product) => {
+              const productImage = PlaceHolderImages.find(p => p.id === product.image);
               return (
-                <Card key={member.name} className="text-center">
+                <Card key={product.name} className="flex flex-col text-left">
                   <CardHeader>
-                    {memberImage && (
+                    {productImage && (
                        <Image
-                        src={memberImage.imageUrl}
-                        alt={`Foto de ${member.name}`}
-                        width={128}
-                        height={128}
-                        className="w-32 h-32 rounded-full mx-auto mb-4 object-cover"
-                        data-ai-hint={memberImage.imageHint}
+                        src={productImage.imageUrl}
+                        alt={`Imagem de ${product.name}`}
+                        width={400}
+                        height={225}
+                        className="w-full h-auto rounded-md mb-4 object-cover aspect-video"
+                        data-ai-hint={productImage.imageHint}
                       />
                     )}
-                    <CardTitle>{member.name}</CardTitle>
-                    <p className="text-primary font-medium">{member.role}</p>
+                    <CardTitle>{product.name}</CardTitle>
                   </CardHeader>
-                  <CardContent>
-                    <p className="text-muted-foreground">{member.bio}</p>
+                  <CardContent className="flex-grow flex flex-col">
+                    <p className="text-muted-foreground flex-grow">{product.description}</p>
+                    <Button asChild className="mt-4 w-full">
+                        <a href={product.link} target="_blank" rel="noopener noreferrer">
+                            Saiba Mais
+                        </a>
+                    </Button>
                   </CardContent>
                 </Card>
               );
