@@ -9,7 +9,6 @@ import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 import { useState } from 'react';
-import { WhatsAppIcon } from './whatsapp-icon';
 
 const whatsappMessage = encodeURIComponent('Olá! Tenho uma dúvida sobre os serviços da PrayTech.');
 const whatsappUrl = `https://wa.me/5511996451315?text=${whatsappMessage}`;
@@ -77,7 +76,7 @@ export function Header() {
               <div className="pt-4">
                 <Button asChild className="w-full bg-[#25D366] text-white hover:bg-[#25D366]/90">
                     <Link href={whatsappUrl} target="_blank">
-                        <WhatsAppIcon className="h-4 w-4 mr-2" />
+                        <Image src="/logo_whatsapp.png" alt="WhatsApp" width={16} height={16} className="mr-2" />
                         WhatsApp
                     </Link>
                 </Button>

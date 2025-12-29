@@ -1,7 +1,6 @@
 import { Github, Twitter, Linkedin, Instagram } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { WhatsAppIcon } from './whatsapp-icon';
 
 export function Footer() {
   return (
@@ -17,7 +16,7 @@ export function Footer() {
           </p>
           <div className="flex items-center gap-4">
             <Link href="https://wa.me/5511996451315" target="_blank" aria-label="WhatsApp">
-                <WhatsAppIcon className="h-5 w-5 text-muted-foreground transition-colors hover:text-primary" />
+                <Image src="/logo_whatsapp.png" alt="WhatsApp" width={20} height={20} className="text-muted-foreground transition-colors hover:text-primary" />
             </Link>
             <Link href="https://www.instagram.com/pray__tech" target="_blank" aria-label="Instagram">
                 <Instagram className="h-5 w-5 text-muted-foreground transition-colors hover:text-primary" />
