@@ -1,5 +1,6 @@
-import { CircuitBoard, Github, Twitter, Linkedin, Instagram } from 'lucide-react';
+import { Github, Twitter, Linkedin, Instagram } from 'lucide-react';
 import Link from 'next/link';
+import Image from 'next/image';
 
 const WhatsAppIcon = (props: React.SVGProps<SVGSVGElement>) => (
     <svg
@@ -24,7 +25,7 @@ export function Footer() {
       <div className="container py-8">
         <div className="flex flex-col md:flex-row justify-between items-center gap-8">
           <div className="flex items-center gap-2">
-            <CircuitBoard className="h-6 w-6 text-primary" />
+            <Image src="/logo.png" alt="PrayTech Logo" width={24} height={24} />
             <p className="font-bold text-lg">PrayTech</p>
           </div>
           <p className="text-sm text-muted-foreground">

@@ -2,7 +2,8 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, CircuitBoard } from 'lucide-react';
+import { Menu } from 'lucide-react';
+import Image from 'next/image';
 
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
@@ -56,7 +57,7 @@ export function Header() {
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center justify-between">
         <Link href="/" className="flex items-center gap-2 font-bold text-lg mr-6">
-          <CircuitBoard className="h-7 w-7 text-primary" />
+          <Image src="/logo.png" alt="PrayTech Logo" width={32} height={32} />
           PrayTech
         </Link>
 
@@ -88,7 +89,7 @@ export function Header() {
           <SheetContent side="left">
             <div className="flex flex-col gap-6 pt-10">
               <Link href="/" className="flex items-center gap-2 font-bold text-lg mb-4">
-                <CircuitBoard className="h-7 w-7 text-primary" />
+                <Image src="/logo.png" alt="PrayTech Logo" width={32} height={32} />
                 PrayTech
               </Link>
               {navItems.map((item) => (
