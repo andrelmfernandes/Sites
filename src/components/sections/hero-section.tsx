@@ -1,6 +1,7 @@
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import Image from 'next/image';
+import { WhatsAppIcon } from '@/components/layout/whatsapp-icon';
 
 export function HeroSection() {
   const whatsappMessage = encodeURIComponent('Olá! Tenho uma dúvida sobre os serviços da PrayTech.');
@@ -32,8 +33,11 @@ export function HeroSection() {
           <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90 transition-transform hover:scale-105">
             <Link href="/services">Nossos Serviços</Link>
           </Button>
-          <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90 transition-transform hover:scale-105">
-            <Link href={whatsappUrl} target="_blank">Fale Conosco</Link>
+          <Button asChild size="lg" className="bg-[#25D366] text-white hover:bg-[#25D366]/90 transition-transform hover:scale-105">
+            <Link href={whatsappUrl} target="_blank">
+                <WhatsAppIcon className="mr-2"/>
+                Fale Conosco
+            </Link>
           </Button>
         </div>
       </div>
