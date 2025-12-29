@@ -7,28 +7,28 @@ export function HeroSection() {
   const whatsappUrl = `https://wa.me/5511996451315?text=${whatsappMessage}`;
 
   return (
-    <section className="relative bg-primary text-primary-foreground pt-12 pb-20 md:pt-16 md:pb-28">
+    <section className="relative bg-primary text-primary-foreground pt-8 pb-20 md:pt-12 md:pb-28">
       <div
         className="absolute inset-0 bg-cover bg-center opacity-10"
         style={{ backgroundImage: 'url(https://www.transparenttextures.com/patterns/circuit-board.png)' }}
       ></div>
-      <div className="container mx-auto text-center relative z-10">
+      <div className="container mx-auto text-center relative z-10 px-4">
         <div className="flex justify-center mb-6">
             <Image 
                 src="/logo.png" 
                 alt="PrayTech Logo" 
                 width={200} 
                 height={200} 
-                className="animate-float" 
+                className="animate-float w-[150px] h-auto md:w-[200px]" 
             />
         </div>
-        <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight leading-tight mb-4 animate-fade-in-down">
+        <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight mb-4 animate-fade-in-down">
           Inovação Digital que Impulsiona Seu Negócio
         </h1>
         <p className="text-lg md:text-xl text-primary-foreground/80 max-w-3xl mx-auto mb-8">
           Na PrayTech, transformamos ideias em soluções de tecnologia poderosas. Combinamos estratégia, design e engenharia para criar produtos digitais que resolvem desafios complexos e geram resultados reais.
         </p>
-        <div className="flex justify-center gap-4">
+        <div className="flex flex-col sm:flex-row justify-center gap-4">
           <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90 transition-transform hover:scale-105">
             <Link href="/services">Nossos Serviços</Link>
           </Button>

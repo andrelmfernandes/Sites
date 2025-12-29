@@ -7,7 +7,7 @@ export default function AboutPage() {
   return (
     <>
       <section className="py-20 md:py-28 bg-primary text-primary-foreground">
-        <div className="container mx-auto text-center">
+        <div className="container mx-auto text-center px-4">
           <h1 className="text-4xl md:text-5xl font-bold">Nossa História</h1>
           <p className="mt-4 text-lg md:text-xl max-w-3xl mx-auto text-primary-foreground/80">
             Conheça a equipe e a jornada que fazem da PrayTech um parceiro de tecnologia confiável e inovador.
@@ -16,8 +16,8 @@ export default function AboutPage() {
       </section>
 
       <section className="py-20 md:py-28">
-        <div className="container mx-auto">
-          <div className="grid md:grid-cols-2 gap-16 items-center">
+        <div className="container mx-auto px-4">
+          <div className="grid md:grid-cols-2 gap-16 items-start">
             <div>
               <h2 className="text-3xl font-bold mb-4">Nossa Missão & Visão</h2>
               <p className="text-muted-foreground mb-4">
@@ -41,7 +41,7 @@ export default function AboutPage() {
       </section>
       
       <section className="py-20 md:py-28 bg-card">
-        <div className="container mx-auto">
+        <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold">Conheça Nossa Equipe</h2>
             <p className="text-lg text-muted-foreground mt-2 max-w-2xl mx-auto">
@@ -58,8 +58,8 @@ export default function AboutPage() {
                        <Image
                         src={memberImage.imageUrl}
                         alt={`Foto de ${member.name}`}
-                        width={400}
-                        height={400}
+                        width={128}
+                        height={128}
                         className="w-32 h-32 rounded-full mx-auto mb-4 object-cover"
                         data-ai-hint={memberImage.imageHint}
                       />

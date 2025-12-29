@@ -9,7 +9,7 @@ export default function BlogPage() {
   return (
     <>
       <section className="py-20 md:py-28 bg-primary text-primary-foreground">
-        <div className="container mx-auto text-center">
+        <div className="container mx-auto text-center px-4">
           <h1 className="text-4xl md:text-5xl font-bold">Blog da PrayTech</h1>
           <p className="mt-4 text-lg md:text-xl max-w-3xl mx-auto text-primary-foreground/80">
             Fique por dentro das últimas novidades em tecnologia, insights e tendências do setor.
@@ -17,7 +17,7 @@ export default function BlogPage() {
         </div>
       </section>
       <section className="py-20 md:py-28">
-        <div className="container mx-auto">
+        <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {posts.map((post) => {
               const postImage = PlaceHolderImages.find((p) => p.id === post.image);
@@ -29,8 +29,8 @@ export default function BlogPage() {
                         <Image
                           src={postImage.imageUrl}
                           alt={post.title}
-                          width={1200}
-                          height={800}
+                          width={400}
+                          height={225}
                           className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                           data-ai-hint={postImage.imageHint}
                         />

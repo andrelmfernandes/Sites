@@ -36,21 +36,20 @@ const navItems = [
   { href: '/about', label: 'Sobre Nós' },
   { href: '/blog', label: 'Blog' },
   { href: '/analyzer', label: 'Analisador de Tendências' },
-  { href: whatsappUrl, label: 'Contato', isExternal: true },
+  { href: '/contact', label: 'Contato' },
 ];
 
 export function Header() {
   const pathname = usePathname();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  const NavLink = ({ href, label, isExternal }: { href: string; label: string; isExternal?: boolean }) => (
+  const NavLink = ({ href, label }: { href: string; label: string;}) => (
     <Link
       href={href}
-      target={isExternal ? '_blank' : undefined}
       onClick={() => setIsMobileMenuOpen(false)}
       className={cn(
-        'transition-colors hover:text-primary font-medium',
-        pathname === href && !isExternal ? 'text-primary font-semibold' : 'text-foreground/80'
+        'transition-colors hover:text-primary font-bold text-lg md:text-sm md:font-medium',
+        pathname === href ? 'text-primary' : 'text-foreground/80'
       )}
     >
       {label}
@@ -59,33 +58,24 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-16 items-center justify-between">
+      <div className="container flex h-16 items-center justify-between px-4">
         <Link href="/" className="flex items-center gap-2 font-bold text-lg mr-6">
           <Image src="/logo.png" alt="PrayTech Logo" width={32} height={32} />
-          PrayTech
+          <span className="hidden sm:inline">PrayTech</span>
         </Link>
 
-        <div className="flex-1 flex justify-between items-center">
+        <div className="flex-1 flex justify-end md:justify-center items-center">
             <nav className="hidden md:flex items-center gap-6 text-sm">
             {navItems.map((item) => (
                 <NavLink key={item.href} {...item} />
             ))}
             </nav>
-
-            <div className="hidden md:flex">
-                <Button asChild variant="outline" size="sm" className="shadow-md">
-                    <Link href={whatsappUrl} target="_blank">
-                        <WhatsAppIcon className="h-4 w-4 mr-2" />
-                        WhatsApp
-                    </Link>
-                </Button>
-            </div>
         </div>
 
 
         <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
           <SheetTrigger asChild>
-            <Button variant="outline" size="icon" className="md:hidden">
+            <Button variant="outline" size="icon" className="md:hidden ml-4">
               <Menu className="h-5 w-5" />
               <span className="sr-only">Abrir menu</span>
             </Button>
