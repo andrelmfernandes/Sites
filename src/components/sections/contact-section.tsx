@@ -15,13 +15,20 @@ export function ContactSection() {
         event.preventDefault();
         setIsLoading(true);
 
-        // Simulate form submission
-        await new Promise(resolve => setTimeout(resolve, 1500));
+        const formData = new FormData(event.currentTarget);
+        const name = formData.get("name") as string;
+        const email = formData.get("email") as string;
+        const message = formData.get("message") as string;
 
+        const whatsappMessage = `Olá! Meu nome é ${name} (${email}).\n\n${message}`;
+        const whatsappUrl = `https://wa.me/5511996451315?text=${encodeURIComponent(whatsappMessage)}`;
+        
+        window.open(whatsappUrl, '_blank');
+        
         setIsLoading(false);
         toast({
-            title: "Mensagem Enviada!",
-            description: "Obrigado por entrar em contato. Retornaremos em breve.",
+            title: "Abrindo WhatsApp",
+            description: "Sua mensagem está pronta para ser enviada no WhatsApp.",
         });
         (event.target as HTMLFormElement).reset();
     }
@@ -47,7 +54,7 @@ export function ContactSection() {
               <Textarea name="message" placeholder="Sua mensagem" required className="bg-background"/>
               <Button type="submit" className="w-full" disabled={isLoading}>
                 {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
-                {isLoading ? 'Enviando...' : 'Enviar Mensagem'}
+                {isLoading ? 'Aguarde...' : 'Enviar Mensagem'}
               </Button>
             </form>
           </div>
