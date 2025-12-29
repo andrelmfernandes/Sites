@@ -6,7 +6,7 @@ import { Menu } from 'lucide-react';
 import Image from 'next/image';
 
 import { Button } from '@/components/ui/button';
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetTrigger, SheetTitle } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 import { useState } from 'react';
 
@@ -87,6 +87,7 @@ export function Header() {
             </Button>
           </SheetTrigger>
           <SheetContent side="left">
+             <SheetTitle className="sr-only">Menu Principal</SheetTitle>
             <div className="flex flex-col gap-6 pt-10">
               <Link href="/" className="flex items-center gap-2 font-bold text-lg mb-4">
                 <Image src="/logo.png" alt="PrayTech Logo" width={32} height={32} />
