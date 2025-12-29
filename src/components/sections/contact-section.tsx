@@ -20,17 +20,14 @@ export function ContactSection() {
         const email = formData.get("email") as string;
         const message = formData.get("message") as string;
 
-        // Create mailto link
-        const subject = encodeURIComponent(`Contato de ${name} pelo site`);
-        const body = encodeURIComponent(`${message}\n\nDe: ${name}\nEmail: ${email}`);
-        const mailtoUrl = `mailto:contato@pray-tech.com?subject=${subject}&body=${body}`;
+        const whatsappMessage = encodeURIComponent(`Olá, meu nome é ${name}. ${message} (Email: ${email})`);
+        const whatsappUrl = `https://wa.me/5511996451315?text=${whatsappMessage}`;
 
-        // Open email client
-        window.location.href = mailtoUrl;
+        window.location.href = whatsappUrl;
 
         setIsLoading(false);
         toast({
-            title: "Abrindo seu cliente de e-mail",
+            title: "Redirecionando para o WhatsApp",
             description: "Sua mensagem está pronta para ser enviada.",
         });
         (event.target as HTMLFormElement).reset();
