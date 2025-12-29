@@ -36,9 +36,8 @@ export function ContactSection() {
               Tem um projeto em mente ou apenas quer dizer olá? Adoraríamos ouvir de você.
             </p>
             <div className="space-y-4 text-muted-foreground">
-              <p><strong>Email:</strong> contato@praytech.com</p>
-              <p><strong>Telefone:</strong> (11) 98765-4321</p>
-              <p><strong>Endereço:</strong> Av. Digital, 123, São Paulo, SP</p>
+              <p><strong>Email:</strong> contato@pray-tech.com</p>
+              <p><strong>Telefone:</strong> (11) 99645-1315</p>
             </div>
           </div>
           <div>
