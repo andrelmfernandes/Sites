@@ -1,5 +1,5 @@
 import type { LucideIcon } from 'lucide-react';
-import { Code, Cloud, Database, BrainCircuit, ShieldCheck, BarChart } from 'lucide-react';
+import { Code, Cloud, Database, BrainCircuit, ShieldCheck, BarChart, Lightbulb } from 'lucide-react';
 
 export interface Service {
   icon: LucideIcon;
@@ -44,6 +44,12 @@ export const services: Service[] = [
     title: 'Estratégia de Transformação Digital',
     description: 'Guiamos sua empresa através da jornada de transformação digital.',
     details: 'A transformação digital é mais do que apenas tecnologia; é sobre re-imaginar seu negócio. Trabalhamos com você para desenvolver um roteiro estratégico que integra tecnologia, processos e pessoas para impulsionar a inovação e a vantagem competitiva.',
+  },
+  {
+    icon: Lightbulb,
+    title: 'Consultoria Especializada',
+    description: 'Análise detalhada das suas necessidades com estratégias personalizadas de tecnologia e suporte técnico especializado.',
+    details: 'Análise detalhada das suas necessidades com estratégias personalizadas de tecnologia e suporte técnico especializado para garantir a melhor implementação e o sucesso contínuo de suas operações.',
   },
 ];
 

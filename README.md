@@ -1,4 +1,4 @@
-# PrayTech Digital Solutions
+ init# PrayTech Digital Solutions
 
 This is a Next.js application for PrayTech Digital Solutions, a technology company. The site showcases their services, team, blog, and includes an AI-powered tech trend analyzer.
 
