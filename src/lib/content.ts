@@ -1,5 +1,5 @@
 import type { LucideIcon } from 'lucide-react';
-import { Code, Cloud, Database, BrainCircuit, ShieldCheck, BarChart, Lightbulb } from 'lucide-react';
+import { Code, Cloud, Database, BrainCircuit, ShieldCheck, BarChart, Lightbulb, Headset } from 'lucide-react';
 
 export interface Service {
   icon: LucideIcon;
@@ -48,9 +48,15 @@ export const services: Service[] = [
   {
     icon: Lightbulb,
     title: 'Consultoria Especializada',
-    description: 'Análise detalhada das suas necessidades com estratégias personalizadas de tecnologia e suporte técnico especializado.',
-    details: 'Análise detalhada das suas necessidades com estratégias personalizadas de tecnologia e suporte técnico especializado para garantir a melhor implementação e o sucesso contínuo de suas operações.',
+    description: 'Análise detalhada das suas necessidades com estratégias personalizadas de tecnologia.',
+    details: 'Nossos consultores realizam uma análise aprofundada do seu negócio para desenvolver estratégias de tecnologia personalizadas que alinham inovação com seus objetivos, garantindo o máximo retorno sobre o investimento.',
   },
+  {
+    icon: Headset,
+    title: 'Suporte Técnico Especializado',
+    description: 'Garantimos a estabilidade e o desempenho contínuo dos seus sistemas com nosso suporte proativo.',
+    details: 'Nossa equipe de suporte técnico está disponível para resolver problemas rapidamente, realizar manutenções preventivas e garantir que sua operação nunca pare. Oferecemos tranquilidade para que você possa focar no seu negócio.',
+  }
 ];
 
 export interface Product {
