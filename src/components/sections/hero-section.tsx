@@ -2,6 +2,9 @@ import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 
 export function HeroSection() {
+  const whatsappMessage = encodeURIComponent('Olá! Tenho uma dúvida sobre os serviços da PrayTech.');
+  const whatsappUrl = `https://wa.me/5511996451315?text=${whatsappMessage}`;
+
   return (
     <section className="relative bg-primary text-primary-foreground py-20 md:py-32">
       <div
@@ -20,7 +23,7 @@ export function HeroSection() {
             <Link href="/services">Nossos Serviços</Link>
           </Button>
           <Button asChild size="lg" variant="outline" className="border-primary-foreground/50 text-primary-foreground hover:bg-primary-foreground/10 transition-transform hover:scale-105">
-            <Link href="/contact">Fale Conosco</Link>
+            <Link href={whatsappUrl} target="_blank">Fale Conosco</Link>
           </Button>
         </div>
       </div>

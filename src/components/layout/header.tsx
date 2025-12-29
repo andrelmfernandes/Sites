@@ -27,26 +27,30 @@ const WhatsAppIcon = (props: React.SVGProps<SVGSVGElement>) => (
     </svg>
   );
 
+const whatsappMessage = encodeURIComponent('Olá! Tenho uma dúvida sobre os serviços da PrayTech.');
+const whatsappUrl = `https://wa.me/5511996451315?text=${whatsappMessage}`;
+
 const navItems = [
   { href: '/', label: 'Início' },
   { href: '/services', label: 'Serviços' },
   { href: '/about', label: 'Sobre Nós' },
   { href: '/blog', label: 'Blog' },
   { href: '/analyzer', label: 'Analisador de Tendências' },
-  { href: '/contact', label: 'Contato' },
+  { href: whatsappUrl, label: 'Contato', isExternal: true },
 ];
 
 export function Header() {
   const pathname = usePathname();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  const NavLink = ({ href, label }: { href: string; label: string }) => (
+  const NavLink = ({ href, label, isExternal }: { href: string; label: string; isExternal?: boolean }) => (
     <Link
       href={href}
+      target={isExternal ? '_blank' : undefined}
       onClick={() => setIsMobileMenuOpen(false)}
       className={cn(
         'transition-colors hover:text-primary',
-        pathname === href ? 'text-primary font-semibold' : 'text-foreground/80'
+        pathname === href && !isExternal ? 'text-primary font-semibold' : 'text-foreground/80'
       )}
     >
       {label}
