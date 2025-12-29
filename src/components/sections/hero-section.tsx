@@ -7,18 +7,18 @@ export function HeroSection() {
   const whatsappUrl = `https://wa.me/5511996451315?text=${whatsappMessage}`;
 
   return (
-    <section className="relative bg-primary text-primary-foreground py-20 md:py-28">
+    <section className="relative bg-primary text-primary-foreground pt-12 pb-20 md:pt-16 md:pb-28">
       <div
         className="absolute inset-0 bg-cover bg-center opacity-10"
         style={{ backgroundImage: 'url(https://www.transparenttextures.com/patterns/circuit-board.png)' }}
       ></div>
       <div className="container mx-auto text-center relative z-10">
-        <div className="flex justify-center mb-8">
+        <div className="flex justify-center mb-6">
             <Image 
                 src="/logo.png" 
                 alt="PrayTech Logo" 
-                width={100} 
-                height={100} 
+                width={200} 
+                height={200} 
                 className="animate-float" 
             />
         </div>
