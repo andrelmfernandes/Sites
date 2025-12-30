@@ -30,8 +30,18 @@ export function EnergyLines({ className }: { className?: string }) {
       const endX = center + radius * Math.cos(angle);
       const endY = center + radius * Math.sin(angle);
 
-      // Straight line path
-      const d = `M ${startX} ${startY} L ${endX} ${endY}`;
+      // Create a circuit-like path with random intermediate points
+      const midRadius1 = startRadius + Math.random() * (radius - startRadius) * 0.5;
+      const midAngle1 = angle + (Math.random() - 0.5) * 0.2;
+      const midX1 = center + midRadius1 * Math.cos(midAngle1);
+      const midY1 = center + midRadius1 * Math.sin(midAngle1);
+
+      const midRadius2 = midRadius1 + Math.random() * (radius - midRadius1) * 0.5;
+      const midAngle2 = angle + (Math.random() - 0.5) * 0.3;
+      const midX2 = center + midRadius2 * Math.cos(midAngle2);
+      const midY2 = center + midRadius2 * Math.sin(midAngle2);
+
+      const d = `M ${startX} ${startY} L ${midX1} ${midY1} L ${midX2} ${midY2} L ${endX} ${endY}`;
       
       const animationDelay = `${Math.random() * 3}s`;
       const animationDuration = `${Math.random() * 2 + 2}s`;
