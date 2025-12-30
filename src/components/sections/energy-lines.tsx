@@ -1,6 +1,16 @@
+'use client';
+
 import { cn } from "@/lib/utils";
+import { useEffect, useState } from "react";
 
 export function EnergyLines({ className }: { className?: string }) {
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
+
   const generatePaths = () => {
     const paths = [];
     const numPaths = 24; // Increased number of paths for more density
@@ -45,6 +55,10 @@ export function EnergyLines({ className }: { className?: string }) {
     }
     return paths;
   };
+
+  if (!isMounted) {
+    return null;
+  }
 
   return (
     <svg
