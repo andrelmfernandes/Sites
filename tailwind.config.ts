@@ -117,6 +117,14 @@ export default {
             strokeDashoffset: '0',
           },
         },
+        'spin-slow': {
+          'from': { transform: 'rotate(0deg)' },
+          'to': { transform: 'rotate(360deg)' },
+        },
+        'spin-reverse': {
+            'from': { transform: 'rotate(360deg)' },
+            'to': { transform: 'rotate(0deg)' },
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
@@ -125,6 +133,8 @@ export default {
         'fade-in-up': 'fade-in-up 0.5s ease-out',
         'float': 'float 3s ease-in-out infinite',
         'draw': 'draw 1.5s ease-in-out forwards infinite',
+        'spin-slow': 'spin-slow 20s linear infinite',
+        'spin-reverse': 'spin-reverse 15s linear infinite',
       },
     },
   },
