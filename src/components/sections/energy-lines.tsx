@@ -20,16 +20,26 @@ export function EnergyLines({ className }: { className?: string }) {
 
     for (let i = 0; i < numPaths; i++) {
       let startX, startY;
-      
-      // 50% chance to start from left, 50% from right
-      if (Math.random() > 0.5) {
-        // Start from left edge
-        startX = 0;
-        startY = Math.random() * viewBoxHeight;
-      } else {
-        // Start from right edge
-        startX = viewBoxWidth;
-        startY = Math.random() * viewBoxHeight;
+      const side = Math.floor(Math.random() * 4);
+
+      switch (side) {
+        case 0: // Top
+          startX = Math.random() * viewBoxWidth;
+          startY = 0;
+          break;
+        case 1: // Right
+          startX = viewBoxWidth;
+          startY = Math.random() * viewBoxHeight;
+          break;
+        case 2: // Bottom
+          startX = Math.random() * viewBoxWidth;
+          startY = viewBoxHeight;
+          break;
+        case 3: // Left
+        default:
+          startX = 0;
+          startY = Math.random() * viewBoxHeight;
+          break;
       }
 
       // Create intermediate points for a more jagged, circuit-like path
