@@ -10,37 +10,35 @@ export function EnergyLines({ className }: { className?: string }) {
     setIsMounted(true);
   }, []);
 
-  const generatePaths = () => {
-    const paths = [];
-    const numPaths = 24; 
-    const center = { x: 200, y: 200 };
+  const generateSquares = () => {
+    const squares = [];
+    const numSquares = 4;
+    const baseDelay = 2; // Total animation cycle time
 
-    for (let i = 0; i < numPaths; i++) {
-      const angle = (i / numPaths) * 2 * Math.PI;
-      const startX = center.x;
-      const startY = center.y;
-      
-      const endX = center.x + Math.cos(angle) * 200;
-      const endY = center.y + Math.sin(angle) * 200;
-      
-      const delay = Math.random() * 2;
-      const duration = 1.5 + Math.random() * 1.5; 
+    for (let i = 0; i < numSquares; i++) {
+      const delay = (i / numSquares) * baseDelay;
 
-      paths.push(
-        <path
-          key={`line-${i}`}
-          d={`M ${startX} ${startY} L ${endX} ${endY}`}
+      squares.push(
+        <rect
+          key={`square-${i}`}
+          x="0"
+          y="0"
+          width="400"
+          height="400"
           stroke="currentColor"
-          strokeWidth={1 + Math.random() * 2}
+          strokeWidth={2}
           fill="none"
-          className="animate-pulse"
-          style={{ animationDelay: `${delay}s`, animationDuration: `${duration}s`, animationIterationCount: 'infinite' }}
+          className="animate-expand-and-fade origin-center"
+          style={{
+            animationDelay: `${delay}s`,
+            animationDuration: `${baseDelay}s`,
+            animationIterationCount: 'infinite',
+          }}
         />
       );
     }
-    return paths;
+    return squares;
   };
-
 
   if (!isMounted) {
     return null;
@@ -53,15 +51,8 @@ export function EnergyLines({ className }: { className?: string }) {
       className={cn("w-full h-full opacity-50", className)}
       aria-hidden="true"
     >
-       <defs>
-         <radialGradient id="glow">
-          <stop offset="0%" stopColor="currentColor" stopOpacity="0.3" />
-          <stop offset="50%" stopColor="currentColor" stopOpacity="0" />
-        </radialGradient>
-      </defs>
-      <circle cx="200" cy="200" r="40" fill="url(#glow)" />
       <g>
-        {generatePaths()}
+        {generateSquares()}
       </g>
     </svg>
   );

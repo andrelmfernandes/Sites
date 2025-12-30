@@ -126,9 +126,21 @@ export default {
             'to': { transform: 'rotate(0deg)' },
         },
         'pulse': {
-          '0%, 100%': { strokeOpacity: 0.1 },
-          '50%': { strokeOpacity: 0.7 },
-        }
+          '0%, 100%': { opacity: 0.2 },
+          '50%': { opacity: 0.8 },
+        },
+        'expand-and-fade': {
+          '0%': {
+            transform: 'scale(0.1)',
+            opacity: '1',
+            strokeWidth: '4',
+          },
+          '80%, 100%': {
+            transform: 'scale(1)',
+            opacity: '0',
+            strokeWidth: '0.5',
+          },
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
@@ -140,6 +152,7 @@ export default {
         'spin-slow': 'spin-slow 20s linear infinite',
         'spin-reverse': 'spin-reverse 15s linear infinite',
         'pulse': 'pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+        'expand-and-fade': 'expand-and-fade linear',
       },
     },
   },
