@@ -112,7 +112,10 @@ export default {
             '0%, 100%': { transform: 'translateY(0)' },
             '50%': { transform: 'translateY(-15px)' },
         },
-        'draw': {
+        'pulse-along': {
+          'from': {
+            strokeDashoffset: '300',
+          },
           'to': {
             strokeDashoffset: '0',
           },
@@ -126,8 +129,8 @@ export default {
             'to': { transform: 'rotate(0deg)' },
         },
         'pulse': {
-          '0%, 100%': { opacity: 0.2 },
-          '50%': { opacity: 0.8 },
+          '0%, 100%': { opacity: '0.2' },
+          '50%': { opacity: '0.8' },
         },
         'expand-and-fade': {
           '0%': {
@@ -148,7 +151,7 @@ export default {
         'fade-in-down': 'fade-in-down 0.5s ease-out',
         'fade-in-up': 'fade-in-up 0.5s ease-out',
         'float': 'float 3s ease-in-out infinite',
-        'draw': 'draw 1.5s ease-in-out forwards infinite',
+        'pulse-along': 'pulse-along linear',
         'spin-slow': 'spin-slow 20s linear infinite',
         'spin-reverse': 'spin-reverse 15s linear infinite',
         'pulse': 'pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',

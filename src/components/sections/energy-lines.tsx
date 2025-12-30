@@ -10,36 +10,66 @@ export function EnergyLines({ className }: { className?: string }) {
     setIsMounted(true);
   }, []);
 
-  const generateSquares = () => {
-    const squares = [];
-    const numSquares = 4;
-    const baseDelay = 2; // Total animation cycle time
+  const generatePaths = () => {
+    if (!isMounted) return null;
 
-    for (let i = 0; i < numSquares; i++) {
-      const delay = (i / numSquares) * baseDelay;
+    const paths = [];
+    const numPaths = 12;
+    const center = 200;
+    const radius = 190;
 
-      squares.push(
-        <rect
-          key={`square-${i}`}
-          x="0"
-          y="0"
-          width="400"
-          height="400"
+    for (let i = 0; i < numPaths; i++) {
+      const angle = (i / numPaths) * 2 * Math.PI;
+      
+      const startRadius = 20;
+      const startX = center + startRadius * Math.cos(angle);
+      const startY = center + startRadius * Math.sin(angle);
+
+      const endX = center + radius * Math.cos(angle);
+      const endY = center + radius * Math.sin(angle);
+
+      const midRadius1 = Math.random() * 50 + 80;
+      const angle1 = angle + (Math.random() - 0.5) * 0.4;
+      const midX1 = center + midRadius1 * Math.cos(angle1);
+      const midY1 = center + midRadius1 * Math.sin(angle1);
+
+      const midRadius2 = Math.random() * 60 + 130;
+      const angle2 = angle + (Math.random() - 0.5) * 0.3;
+      const midX2 = center + midRadius2 * Math.cos(angle2);
+      const midY2 = center + midRadius2 * Math.sin(angle2);
+
+      const d = `M ${startX} ${startY} L ${midX1} ${midY1} L ${midX2} ${midY2} L ${endX} ${endY}`;
+      const animationDelay = `${Math.random() * 3}s`;
+      const animationDuration = `${Math.random() * 2 + 2}s`;
+      
+      paths.push(
+        <path
+          key={`path-bg-${i}`}
+          d={d}
           stroke="currentColor"
-          strokeWidth={2}
+          strokeWidth="0.5"
+          strokeOpacity="0.2"
           fill="none"
-          className="animate-expand-and-fade origin-center"
+        />,
+        <path
+          key={`path-pulse-${i}`}
+          d={d}
+          stroke="currentColor"
+          strokeWidth="1.5"
+          fill="none"
+          className="animate-pulse-along"
           style={{
-            animationDelay: `${delay}s`,
-            animationDuration: `${baseDelay}s`,
+            strokeDasharray: '20 280', // pulse length 20, gap 280 (total path length is approx 300)
+            animationDelay,
+            animationDuration,
             animationIterationCount: 'infinite',
           }}
         />
       );
     }
-    return squares;
+    return paths;
   };
-
+  
   if (!isMounted) {
     return null;
   }
@@ -52,7 +82,7 @@ export function EnergyLines({ className }: { className?: string }) {
       aria-hidden="true"
     >
       <g>
-        {generateSquares()}
+        {generatePaths()}
       </g>
     </svg>
   );
