@@ -14,12 +14,12 @@ export function EnergyLines({ className }: { className?: string }) {
     if (!isMounted) return null;
 
     const paths = [];
-    const numPaths = 12;
+    const numPaths = 24; // Increased number of lines
     const center = 200;
     const radius = 190;
 
     for (let i = 0; i < numPaths; i++) {
-      const angle = (i / numPaths) * 2 * Math.PI;
+      const angle = (i / numPaths) * 2 * Math.PI + (Math.random() - 0.5) * 0.1;
       
       const startRadius = 20;
       const startX = center + startRadius * Math.cos(angle);
@@ -28,6 +28,7 @@ export function EnergyLines({ className }: { className?: string }) {
       const endX = center + radius * Math.cos(angle);
       const endY = center + radius * Math.sin(angle);
 
+      // Create more complex, circuit-like paths
       const midRadius1 = Math.random() * 50 + 80;
       const angle1 = angle + (Math.random() - 0.5) * 0.4;
       const midX1 = center + midRadius1 * Math.cos(angle1);
@@ -39,15 +40,20 @@ export function EnergyLines({ className }: { className?: string }) {
       const midY2 = center + midRadius2 * Math.sin(angle2);
 
       const d = `M ${startX} ${startY} L ${midX1} ${midY1} L ${midX2} ${midY2} L ${endX} ${endY}`;
+      
       const animationDelay = `${Math.random() * 3}s`;
       const animationDuration = `${Math.random() * 2 + 2}s`;
       
+      // Randomize stroke widths
+      const bgStrokeWidth = Math.random() * 0.5 + 0.2;
+      const pulseStrokeWidth = Math.random() * 1.5 + 1;
+
       paths.push(
         <path
           key={`path-bg-${i}`}
           d={d}
           stroke="currentColor"
-          strokeWidth="0.5"
+          strokeWidth={bgStrokeWidth}
           strokeOpacity="0.2"
           fill="none"
         />,
@@ -55,11 +61,11 @@ export function EnergyLines({ className }: { className?: string }) {
           key={`path-pulse-${i}`}
           d={d}
           stroke="currentColor"
-          strokeWidth="1.5"
+          strokeWidth={pulseStrokeWidth}
           fill="none"
           className="animate-pulse-along"
           style={{
-            strokeDasharray: '20 280', // pulse length 20, gap 280 (total path length is approx 300)
+            strokeDasharray: '20 280', 
             animationDelay,
             animationDuration,
             animationIterationCount: 'infinite',
