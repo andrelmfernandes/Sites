@@ -13,29 +13,36 @@ export function EnergyLines({ className }: { className?: string }) {
 
   const generatePaths = () => {
     const paths = [];
-    const numPaths = 24; // Increased number of paths for more density
+    const numPaths = 24; 
     const center = { x: 200, y: 200 };
-    const radius = 190;
+    const viewBoxWidth = 400;
+    const viewBoxHeight = 400;
 
     for (let i = 0; i < numPaths; i++) {
-      const angle = (i / numPaths) * 2 * Math.PI;
-      const startX = center.x + radius * Math.cos(angle);
-      const startY = center.y + radius * Math.sin(angle);
+      let startX, startY;
+      
+      // 50% chance to start from left, 50% from right
+      if (Math.random() > 0.5) {
+        // Start from left edge
+        startX = 0;
+        startY = Math.random() * viewBoxHeight;
+      } else {
+        // Start from right edge
+        startX = viewBoxWidth;
+        startY = Math.random() * viewBoxHeight;
+      }
 
       // Create intermediate points for a more jagged, circuit-like path
-      const midRadius1 = radius * (0.6 + Math.random() * 0.2); // Randomness in radius
-      const midAngle1 = angle + (Math.random() - 0.5) * 0.2;
-      const midX1 = center.x + midRadius1 * Math.cos(midAngle1);
-      const midY1 = center.y + midRadius1 * Math.sin(midAngle1);
+      const midX1 = startX + (center.x - startX) * (0.2 + Math.random() * 0.2);
+      const midY1 = startY + (center.y - startY) * (0.2 + Math.random() * 0.2) + (Math.random() - 0.5) * 80;
 
-      const midRadius2 = radius * (0.3 + Math.random() * 0.2);
-      const midAngle2 = angle + (Math.random() - 0.5) * 0.3;
-      const midX2 = center.x + midRadius2 * Math.cos(midAngle2);
-      const midY2 = center.y + midRadius2 * Math.sin(midAngle2);
-      
+      const midX2 = startX + (center.x - startX) * (0.6 + Math.random() * 0.2);
+      const midY2 = startY + (center.y - startY) * (0.6 + Math.random() * 0.2) + (Math.random() - 0.5) * 50;
+
       const endRadius = 20; // Converge near the center but not exactly at it
-      const endX = center.x + endRadius * Math.cos(angle);
-      const endY = center.y + endRadius * Math.sin(angle);
+      const endAngle = Math.atan2(startY - center.y, startX - center.x) + Math.PI; // Angle towards center
+      const endX = center.x + endRadius * Math.cos(endAngle);
+      const endY = center.y + endRadius * Math.sin(endAngle);
       
       const delay = Math.random() * 2;
       const duration = 1.5 + Math.random();
@@ -48,7 +55,7 @@ export function EnergyLines({ className }: { className?: string }) {
           strokeWidth={Math.random() > 0.7 ? "1.5" : "0.5"}
           strokeOpacity={0.2 + Math.random() * 0.4}
           fill="none"
-          className="animate-draw [stroke-dasharray:300] [stroke-dashoffset:300]"
+          className="animate-draw [stroke-dasharray:500] [stroke-dashoffset:500]"
           style={{ animationDelay: `${delay}s`, animationDuration: `${duration}s`, animationIterationCount: 'infinite' }}
         />
       );
