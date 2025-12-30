@@ -125,6 +125,10 @@ export default {
             'from': { transform: 'rotate(360deg)' },
             'to': { transform: 'rotate(0deg)' },
         },
+        'pulse': {
+          '0%, 100%': { strokeOpacity: 0.1 },
+          '50%': { strokeOpacity: 0.7 },
+        }
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
@@ -135,6 +139,7 @@ export default {
         'draw': 'draw 1.5s ease-in-out forwards infinite',
         'spin-slow': 'spin-slow 20s linear infinite',
         'spin-reverse': 'spin-reverse 15s linear infinite',
+        'pulse': 'pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
       },
     },
   },
