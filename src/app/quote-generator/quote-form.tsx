@@ -357,7 +357,7 @@ export function QuoteForm() {
                     <CardDescription>É assim que o seu orçamento será exibido no PDF.</CardDescription>
                 </CardHeader>
                 <CardContent>
-                    <div ref={quotePreviewRef} className="bg-white text-black p-8 rounded-lg shadow-none border border-gray-200">
+                    <div ref={quotePreviewRef} className="bg-white text-black p-8 rounded-lg shadow-none border border-gray-200 relative pb-20">
                         {/* Quote Header */}
                         <div className="flex justify-between items-start mb-8">
                             <div>
@@ -429,7 +429,7 @@ export function QuoteForm() {
                         
                         <Separator className="my-8" />
 
-                        {/* Footer */}
+                        {/* Conditions */}
                         <div className="text-sm text-gray-600">
                              <div>
                                 <h4 className="font-semibold mb-2">Condições:</h4>
@@ -443,6 +443,12 @@ export function QuoteForm() {
                                 </div>
                             )}
                              <p className="mt-4">Obrigado pela sua confiança!</p>
+                        </div>
+
+                         {/* PDF Footer */}
+                        <div className="absolute bottom-8 left-8 right-8 text-center text-xs text-gray-500 border-t pt-4 mt-8">
+                            <p>PrayTech Digital Solutions - www.pray-tech.com</p>
+                            <p>&copy; {new Date().getFullYear()} Todos os direitos reservados.</p>
                         </div>
                     </div>
 
@@ -462,5 +468,3 @@ export function QuoteForm() {
     </div>
   );
 }
-
-    
