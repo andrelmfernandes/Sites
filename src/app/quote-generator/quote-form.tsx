@@ -214,7 +214,7 @@ export function QuoteForm() {
                         />
                       </Card>
                    ))}
-                   <Button variant="outline" className="w-full" onClick={handleAddItem}>
+                   <Button type="button" variant="outline" className="w-full" onClick={handleAddItem}>
                        <PlusCircle className="mr-2 h-4 w-4" />
                        Adicionar Item Manual
                    </Button>
