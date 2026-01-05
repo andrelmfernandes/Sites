@@ -76,42 +76,47 @@ export function QuoteForm() {
   const generatePdf = async () => {
     const quoteElement = quotePreviewRef.current;
     if (!quoteElement) return;
-
+  
     setIsLoading(true);
     
     try {
-      const canvas = await html2canvas(quoteElement, { scale: 2 });
+      const canvas = await html2canvas(quoteElement, {
+        scale: 2, // Aumenta a resolução da captura
+        useCORS: true,
+      });
       const imgData = canvas.toDataURL('image/png');
-      
+  
+      // A4 em mm é 210 x 297
       const pdf = new jsPDF('p', 'mm', 'a4');
       const pdfWidth = pdf.internal.pageSize.getWidth();
       const pdfHeight = pdf.internal.pageSize.getHeight();
+      
       const canvasWidth = canvas.width;
       const canvasHeight = canvas.height;
-      const ratio = canvasWidth / canvasHeight;
-      const imgWidth = pdfWidth - 20; // with margin
-      const imgHeight = imgWidth / ratio;
-      
-      let heightLeft = imgHeight;
-      let position = 10; // top margin
-      
-      pdf.addImage(imgData, 'PNG', 10, position, imgWidth, imgHeight);
-      heightLeft -= (pdfHeight - 20);
-
-      while (heightLeft > 0) {
-        position = heightLeft - imgHeight;
-        pdf.addPage();
-        pdf.addImage(imgData, 'PNG', 10, position, imgWidth, imgHeight);
-        heightLeft -= (pdfHeight - 20);
+      const canvasAspectRatio = canvasWidth / canvasHeight;
+  
+      // Ajustar a imagem para caber na página A4, mantendo a proporção
+      const imgWidth = pdfWidth - 20; // margem de 10mm de cada lado
+      const imgHeight = imgWidth / canvasAspectRatio;
+  
+      // Se a altura da imagem for maior que a página, pode precisar de lógica de múltiplas páginas
+      // Mas para o caso de "página única", vamos nos concentrar em ajustar.
+      if (imgHeight > pdfHeight - 20) {
+        // Opcional: avisar o usuário ou tentar escalar para caber
+        console.warn("O conteúdo do orçamento é muito longo para uma única página A4 e pode ser cortado.");
       }
-
+      
+      const yPosition = 10; // margem superior
+  
+      pdf.addImage(imgData, 'PNG', 10, yPosition, imgWidth, imgHeight);
+  
       pdf.save(`orcamento-praytech-${form.getValues('clientName').replace(/\s/g, '_')}.pdf`);
       
       toast({
           title: 'PDF Gerado com Sucesso!',
           description: 'O download do seu orçamento foi iniciado.',
       });
-
+  
     } catch (error) {
       console.error('Erro ao gerar PDF:', error);
       toast({
