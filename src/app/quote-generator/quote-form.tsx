@@ -12,7 +12,6 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Textarea } from '@/components/ui/textarea';
 import { Separator } from '@/components/ui/separator';
@@ -25,6 +24,7 @@ const itemSchema = z.object({
   name: z.string(),
   description: z.string(),
   price: z.number().min(0, 'O preço deve ser positivo.'),
+  quantity: z.coerce.number().int().min(1, 'A quantidade mínima é 1.'),
   type: z.enum(['service', 'product']),
 });
 
@@ -33,6 +33,7 @@ const quoteSchema = z.object({
   clientCompany: z.string().optional(),
   clientCnpj: z.string().optional(),
   items: z.array(itemSchema).min(1, 'Adicione ao menos um item ao orçamento.'),
+  paymentMethod: z.string().optional(),
   notes: z.string().optional(),
   validityDays: z.coerce.number().int().min(1, 'A validade deve ser de ao menos 1 dia.'),
 });
@@ -58,6 +59,7 @@ export function QuoteForm() {
       clientCompany: '',
       clientCnpj: '',
       items: [],
+      paymentMethod: 'A negociar',
       notes: '',
       validityDays: 15,
     },
@@ -69,7 +71,7 @@ export function QuoteForm() {
   });
 
   const watchItems = form.watch('items');
-  const totalPrice = watchItems.reduce((sum, item) => sum + item.price, 0);
+  const totalPrice = watchItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
 
   const generatePdf = async () => {
     const quoteElement = quotePreviewRef.current;
@@ -123,7 +125,7 @@ export function QuoteForm() {
   };
   
   function handleAddItem() {
-    append({ id: '', name: 'Novo Item', description: '', price: 0, type: 'service' });
+    append({ id: '', name: 'Novo Item', description: '', price: 0, quantity: 1, type: 'service' });
   }
 
   return (
@@ -216,19 +218,34 @@ export function QuoteForm() {
                                 </FormItem>
                             )}
                         />
-                         <FormField
-                            control={form.control}
-                            name={`items.${index}.price`}
-                            render={({ field: formField }) => (
-                                <FormItem>
-                                <FormLabel>Preço (R$)</FormLabel>
-                                <FormControl>
-                                    <Input type="number" {...formField} onChange={e => formField.onChange(parseFloat(e.target.value) || 0)}/>
-                                </FormControl>
-                                <FormMessage />
-                                </FormItem>
-                            )}
-                        />
+                        <div className="grid grid-cols-2 gap-4">
+                            <FormField
+                                control={form.control}
+                                name={`items.${index}.quantity`}
+                                render={({ field: formField }) => (
+                                    <FormItem>
+                                    <FormLabel>Quantidade</FormLabel>
+                                    <FormControl>
+                                        <Input type="number" {...formField} onChange={e => formField.onChange(parseInt(e.target.value) || 1)}/>
+                                    </FormControl>
+                                    <FormMessage />
+                                    </FormItem>
+                                )}
+                            />
+                            <FormField
+                                control={form.control}
+                                name={`items.${index}.price`}
+                                render={({ field: formField }) => (
+                                    <FormItem>
+                                    <FormLabel>Preço Unitário (R$)</FormLabel>
+                                    <FormControl>
+                                        <Input type="number" {...formField} onChange={e => formField.onChange(parseFloat(e.target.value) || 0)}/>
+                                    </FormControl>
+                                    <FormMessage />
+                                    </FormItem>
+                                )}
+                            />
+                        </div>
                       </Card>
                    ))}
                    <Button type="button" variant="outline" className="w-full" onClick={handleAddItem}>
@@ -260,7 +277,7 @@ export function QuoteForm() {
                                       checked={isChecked}
                                       onCheckedChange={(checked) => {
                                         return checked
-                                          ? field.onChange([...field.value, { ...item, name: item.type === 'service' ? item.title : item.name, price: 0 }])
+                                          ? field.onChange([...field.value, { ...item, name: item.type === 'service' ? item.title : item.name, price: 0, quantity: 1 }])
                                           : field.onChange(
                                               field.value?.filter(
                                                 (value) => value.id !== item.id
@@ -288,13 +305,26 @@ export function QuoteForm() {
                 
                 {/* Notes and Validity */}
                 <FormField
+                    control={form.control}
+                    name="paymentMethod"
+                    render={({ field }) => (
+                        <FormItem>
+                        <FormLabel>Forma de Pagamento</FormLabel>
+                        <FormControl>
+                            <Input {...field} />
+                        </FormControl>
+                        <FormMessage />
+                        </FormItem>
+                    )}
+                />
+                <FormField
                   control={form.control}
                   name="notes"
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel>Observações Adicionais</FormLabel>
                       <FormControl>
-                        <Textarea placeholder="Ex: Condições de pagamento, prazos de entrega, etc." {...field} />
+                        <Textarea placeholder="Ex: Prazos de entrega, etc." {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -359,26 +389,31 @@ export function QuoteForm() {
                         </div>
 
                         {/* Items Table */}
-                        <table className="w-full mb-8">
+                        <table className="w-full mb-8 text-sm">
                             <thead className="border-b-2 border-gray-300">
                             <tr className="text-left text-gray-600">
-                                <th className="py-2 pr-4 font-semibold">Item</th>
-                                <th className="py-2 px-4 font-semibold hidden md:table-cell">Descrição</th>
-                                <th className="py-2 pl-4 font-semibold text-right">Preço</th>
+                                <th className="py-2 pr-2 font-semibold">Item</th>
+                                <th className="py-2 px-2 font-semibold text-center">Qtd.</th>
+                                <th className="py-2 px-2 font-semibold text-right">Preço Unit.</th>
+                                <th className="py-2 pl-2 font-semibold text-right">Subtotal</th>
                             </tr>
                             </thead>
                             <tbody>
                             {watchItems.length > 0 ? (
                                 watchItems.map((item, index) => (
                                 <tr key={index} className="border-b border-gray-200">
-                                    <td className="py-3 pr-4 font-medium">{item.name}</td>
-                                    <td className="py-3 px-4 text-gray-600 text-sm hidden md:table-cell">{item.description}</td>
-                                    <td className="py-3 pl-4 text-right">R$ {item.price.toFixed(2).replace('.', ',')}</td>
+                                    <td className="py-3 pr-2 font-medium">
+                                        {item.name}
+                                        <p className="text-xs text-gray-500 font-normal md:hidden">{item.description}</p>
+                                    </td>
+                                    <td className="py-3 px-2 text-center">{item.quantity}</td>
+                                    <td className="py-3 px-2 text-right">R$ {item.price.toFixed(2).replace('.', ',')}</td>
+                                    <td className="py-3 pl-2 text-right font-medium">R$ {(item.price * item.quantity).toFixed(2).replace('.', ',')}</td>
                                 </tr>
                                 ))
                             ) : (
                                 <tr>
-                                <td colSpan={3} className="text-center py-8 text-gray-500">Nenhum item adicionado.</td>
+                                <td colSpan={4} className="text-center py-8 text-gray-500">Nenhum item adicionado.</td>
                                 </tr>
                             )}
                             </tbody>
@@ -396,17 +431,18 @@ export function QuoteForm() {
 
                         {/* Footer */}
                         <div className="text-sm text-gray-600">
-                            {form.watch('notes') && (
-                                <div className="mb-4">
+                             <div>
+                                <h4 className="font-semibold mb-2">Condições:</h4>
+                                <p>Forma de Pagamento: {form.watch('paymentMethod')}</p>
+                                <p>Validade da proposta: {form.watch('validityDays')} dias.</p>
+                             </div>
+                             {form.watch('notes') && (
+                                <div className="mt-4">
                                     <h4 className="font-semibold mb-2">Observações:</h4>
                                     <p className="whitespace-pre-wrap">{form.watch('notes')}</p>
                                 </div>
                             )}
-                             <div>
-                                <h4 className="font-semibold mb-2">Condições:</h4>
-                                <p>Validade da proposta: {form.watch('validityDays')} dias.</p>
-                                <p>Obrigado pela sua confiança!</p>
-                            </div>
+                             <p className="mt-4">Obrigado pela sua confiança!</p>
                         </div>
                     </div>
 
@@ -426,3 +462,5 @@ export function QuoteForm() {
     </div>
   );
 }
+
+    
