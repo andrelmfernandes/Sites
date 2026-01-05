@@ -31,6 +31,7 @@ const itemSchema = z.object({
 const quoteSchema = z.object({
   clientName: z.string().min(1, 'O nome do cliente é obrigatório.'),
   clientCompany: z.string().optional(),
+  clientCnpj: z.string().optional(),
   items: z.array(itemSchema).min(1, 'Adicione ao menos um item ao orçamento.'),
   notes: z.string().optional(),
   validityDays: z.coerce.number().int().min(1, 'A validade deve ser de ao menos 1 dia.'),
@@ -45,6 +46,8 @@ const allItems = [
 
 export function QuoteForm() {
   const [isLoading, setIsLoading] = useState(false);
+  const [praytechEmail, setPraytechEmail] = useState('contato@pray-tech.com');
+  const [praytechPhone, setPraytechPhone] = useState('(11) 99645-1315');
   const { toast } = useToast();
   const quotePreviewRef = useRef<HTMLDivElement>(null);
 
@@ -53,6 +56,7 @@ export function QuoteForm() {
     defaultValues: {
       clientName: '',
       clientCompany: '',
+      clientCnpj: '',
       items: [],
       notes: '',
       validityDays: 15,
@@ -155,6 +159,19 @@ export function QuoteForm() {
                       <FormLabel>Empresa do Cliente (Opcional)</FormLabel>
                       <FormControl>
                         <Input placeholder="Ex: Acme Inc." {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="clientCnpj"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>CNPJ do Cliente (Opcional)</FormLabel>
+                      <FormControl>
+                        <Input placeholder="00.000.000/0000-00" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -316,8 +333,16 @@ export function QuoteForm() {
                             <div>
                                 <Image src="/logo.png" alt="PrayTech Logo" width={60} height={60} />
                                 <h2 className="font-bold text-2xl mt-2">PrayTech Digital Solutions</h2>
-                                <p className="text-sm text-gray-600">contato@pray-tech.com</p>
-                                <p className="text-sm text-gray-600">(11) 99645-1315</p>
+                                <Input 
+                                    value={praytechEmail}
+                                    onChange={(e) => setPraytechEmail(e.target.value)}
+                                    className="text-sm text-gray-600 border-none bg-transparent p-0 h-auto focus-visible:ring-0"
+                                />
+                                <Input 
+                                    value={praytechPhone}
+                                    onChange={(e) => setPraytechPhone(e.target.value)}
+                                    className="text-sm text-gray-600 border-none bg-transparent p-0 h-auto focus-visible:ring-0"
+                                />
                             </div>
                             <div className="text-right">
                                 <h1 className="text-4xl font-bold text-gray-800">ORÇAMENTO</h1>
@@ -330,6 +355,7 @@ export function QuoteForm() {
                             <h3 className="font-semibold text-gray-700 mb-2">Para:</h3>
                             <p className="font-bold text-lg">{form.watch('clientName') || 'Nome do Cliente'}</p>
                             {form.watch('clientCompany') && <p className="text-gray-600">{form.watch('clientCompany')}</p>}
+                            {form.watch('clientCnpj') && <p className="text-gray-600">CNPJ: {form.watch('clientCnpj')}</p>}
                         </div>
 
                         {/* Items Table */}
