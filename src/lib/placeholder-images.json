@@ -55,12 +55,6 @@
       "imageHint": "human resources"
     },
     {
-      "id": "product-shop-pray",
-      "description": "Image representing an e-commerce platform",
-      "imageUrl": "https://picsum.photos/seed/shop-pray/600/600",
-      "imageHint": "ecommerce platform"
-    },
-    {
       "id": "product-studiocar",
       "description": "Image representing the StudioCar platform",
       "imageUrl": "/studiocar-logo.png",
