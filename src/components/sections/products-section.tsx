@@ -1,3 +1,6 @@
+'use client';
+
+import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { products } from '@/lib/content';
@@ -12,8 +15,13 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { ArrowRight } from 'lucide-react';
+import Autoplay from 'embla-carousel-autoplay';
 
 export function ProductsSection() {
+    const plugin = React.useRef(
+        Autoplay({ delay: 20000, stopOnInteraction: true })
+    );
+
   return (
     <section id="products" className="py-20 md:py-28 bg-card">
       <div className="container mx-auto">
@@ -24,11 +32,14 @@ export function ProductsSection() {
           </p>
         </div>
         <Carousel
+          plugins={[plugin.current]}
           opts={{
             align: "start",
             loop: true,
           }}
           className="w-full max-w-4xl mx-auto"
+          onMouseEnter={plugin.current.stop}
+          onMouseLeave={plugin.current.reset}
         >
           <CarouselContent>
             {products.map((product) => {
