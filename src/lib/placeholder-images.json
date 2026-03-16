@@ -69,7 +69,7 @@
     {
       "id": "product-painel-pet",
       "description": "Image representing the Painel Pet platform",
-      "imageUrl": "https://picsum.photos/seed/painel-pet/600/600",
+      "imageUrl": "/painelpet.jpeg",
       "imageHint": "veterinary management"
     }
   ]
