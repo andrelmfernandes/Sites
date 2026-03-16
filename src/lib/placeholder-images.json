@@ -71,6 +71,12 @@
       "description": "Image representing the Painel Pet platform",
       "imageUrl": "/painelpet.jpeg",
       "imageHint": "veterinary management"
+    },
+    {
+      "id": "product-kroz-adm",
+      "description": "Image representing the Kroz Adm platform",
+      "imageUrl": "/krozadm.png",
+      "imageHint": "management platform"
     }
   ]
 }

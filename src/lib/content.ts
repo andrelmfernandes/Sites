@@ -95,6 +95,13 @@ export const products: Product[] = [
     description: 'O Painel Pet é uma plataforma digital avançada projetada para otimizar a gestão de fluxo e o atendimento em centros veterinários. Através de uma interface centralizada, o sistema permite o controle de múltiplas unidades hospitalares, oferecendo ferramentas para monitorar chamadas em tempo real e gerar relatórios de produtividade. Os recursos incluem a personalização de alertas sonoros e visuais, além de configurações rígidas de segurança e privacidade dos dados dos clientes. O software busca profissionalizar a recepção, reduzindo o ruído ambiental e garantindo uma experiência mais humanizada tanto para os tutores quanto para os animais. Com foco na eficiência operacional, a solução facilita a organização de grandes redes hospitalares por meio de um painel administrativo intuitivo.',
     image: 'product-painel-pet',
     link: 'http://painelpet.web.app/'
+  },
+  {
+    name: 'Kroz Adm',
+    summary: 'Plataforma que centraliza o controle financeiro, operacional e fiscal da sua matriz e filiais, com uma interface intuitiva.',
+    description: 'O Kroz ADM é uma plataforma de gestão empresarial projetada para centralizar o controle financeiro, operacional e fiscal de uma organização. O sistema oferece ferramentas completas para o monitoramento de fluxo de caixa, registro de receitas e automação do processo de compras e cotações. Através de uma interface intuitiva, os usuários podem gerenciar múltiplas unidades de negócio, configurar permissões de acesso personalizadas e acompanhar indicadores de desempenho em tempo real. A estrutura de custos é escalável, cobrando uma mensalidade base para a matriz e valores reduzidos para cada filial adicionada. Em suma, a solução busca simplificar a administração cotidiana e fornecer dados estratégicos para facilitar a tomada de decisão dos gestores.',
+    image: 'product-kroz-adm',
+    link: 'https://krozadm.com.br/'
   }
 ];
 
