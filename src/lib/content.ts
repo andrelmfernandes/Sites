@@ -69,10 +69,10 @@ export interface Product {
 
 export const products: Product[] = [
   {
-    name: 'Pray-In-Out',
-    summary: 'Sistema de ponto eletrônico com reconhecimento facial e geolocalização. Simplifique a gestão de horas e a conformidade legal.',
-    description: 'Sistema de gestão de ponto eletrônico para empresas, com reconhecimento facial e geolocalização. Simplifique a gestão de horas e garanta a conformidade com a legislação trabalhista.',
-    image: 'product-pray-in-out',
+    name: 'RH LITE',
+    summary: 'Plataforma digital para gestão de jornada e presença, focada em automatizar as rotinas de RH e garantir segurança jurídica.',
+    description: 'O RH Lite é uma plataforma digital para gestão de jornada e presença, focada em automatizar as rotinas de RH e garantir segurança jurídica. Funcionalidades incluem: controle operacional com ponto eletrônico e gestão de escalas, administração de justificativas e banco de horas, uso de IA para gerar arquivos fiscais, e geração de relatórios para folha de pagamento. O objetivo é otimizar processos, aumentar a transparência e reduzir riscos trabalhistas. A contratação é baseada em licenciamento mais um valor mensal por usuário ativo.',
+    image: 'product-rh-lite',
     link: '#'
   },
   {

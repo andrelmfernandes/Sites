@@ -49,10 +49,10 @@
       "imageHint": "team collaboration"
     },
     {
-      "id": "product-pray-in-out",
-      "description": "Image representing a time clock and management system",
-      "imageUrl": "https://picsum.photos/seed/pray-in-out/600/600",
-      "imageHint": "management system"
+      "id": "product-rh-lite",
+      "description": "Image representing the RH LITE platform",
+      "imageUrl": "https://picsum.photos/seed/rh-lite/600/600",
+      "imageHint": "human resources"
     },
     {
       "id": "product-shop-pray",
