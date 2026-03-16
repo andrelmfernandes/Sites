@@ -70,7 +70,7 @@ export function ProductsSection() {
                             <CardTitle className="text-3xl mb-4">{product.name}</CardTitle>
                           </CardHeader>
                           <CardContent className="flex-grow">
-                            <p className="text-muted-foreground text-lg mb-6">{product.description}</p>
+                            <p className="text-muted-foreground text-lg mb-6">{product.summary}</p>
                             <Button asChild size="lg" className="transition-transform hover:scale-105">
                                <Link href={product.link === '#' ? '/products' : product.link} target={product.link === '#' ? '' : '_blank'}>
                                    Saiba Mais
