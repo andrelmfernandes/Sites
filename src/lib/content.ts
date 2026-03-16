@@ -81,7 +81,7 @@ export const products: Product[] = [
   },
   {
     name: 'StudioCar',
-    description: 'As imagens apresentam o StudioCar, uma plataforma digital integrada para o gerenciamento de estética automotiva. O sistema oferece um painel financeiro detalhado para monitorar receitas, despesas e o faturamento total da operação. Através da interface, os usuários podem organizar o agendamento de serviços em diferentes baias e controlar o histórico de ordens de serviço por cliente. Além disso, o software inclui funcionalidades avançadas, como o rastreamento de estoque de produtos com cálculos de diluição e a utilização de inteligência artificial para identificar irregularidades em lançamentos financeiros. Gestores podem ainda administrar cadastros de clientes, perfis de funcionários e planos de assinatura dentro de um ambiente de modo escuro otimizado.',
+    description: 'StudioCar, uma plataforma digital integrada para o gerenciamento de estética automotiva. O sistema oferece um painel financeiro detalhado para monitorar receitas, despesas e o faturamento total da operação. Através da interface, os usuários podem organizar o agendamento de serviços em diferentes baias e controlar o histórico de ordens de serviço por cliente. Além disso, o software inclui funcionalidades avançadas, como o rastreamento de estoque de produtos com cálculos de diluição e a utilização de inteligência artificial para identificar irregularidades em lançamentos financeiros. Gestores podem ainda administrar cadastros de clientes, perfis de funcionários e planos de assinatura dentro de um ambiente de modo escuro otimizado.',
     image: 'product-studiocar',
     link: 'https://studiocar.web.app/'
   }
