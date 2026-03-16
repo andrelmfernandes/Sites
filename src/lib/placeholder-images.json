@@ -65,6 +65,12 @@
       "description": "Image representing the StudioCar platform",
       "imageUrl": "/studiocar-logo.png",
       "imageHint": "management platform"
+    },
+    {
+      "id": "product-painel-pet",
+      "description": "Image representing the Painel Pet platform",
+      "imageUrl": "https://picsum.photos/seed/painel-pet/600/600",
+      "imageHint": "veterinary management"
     }
   ]
 }

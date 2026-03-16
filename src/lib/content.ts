@@ -88,6 +88,13 @@ export const products: Product[] = [
     description: 'StudioCar, uma plataforma digital integrada para o gerenciamento de estética automotiva. O sistema oferece um painel financeiro detalhado para monitorar receitas, despesas e o faturamento total da operação. Através da interface, os usuários podem organizar o agendamento de serviços em diferentes baias e controlar o histórico de ordens de serviço por cliente. Além disso, o software inclui funcionalidades avançadas, como o rastreamento de estoque de produtos com cálculos de diluição e a utilização de inteligência artificial para identificar irregularidades em lançamentos financeiros. Gestores podem ainda administrar cadastros de clientes, perfis de funcionários e planos de assinatura dentro de um ambiente de modo escuro otimizado.',
     image: 'product-studiocar',
     link: 'https://studiocar.web.app/'
+  },
+  {
+    name: 'Painel Pet',
+    summary: 'Plataforma digital desenvolvida para otimizar o atendimento e a gestão de fluxo em clínicas e hospitais veterinários.',
+    description: 'O Painel Pet é uma plataforma digital avançada projetada para otimizar a gestão de fluxo e o atendimento em centros veterinários. Através de uma interface centralizada, o sistema permite o controle de múltiplas unidades hospitalares, oferecendo ferramentas para monitorar chamadas em tempo real e gerar relatórios de produtividade. Os recursos incluem a personalização de alertas sonoros e visuais, além de configurações rígidas de segurança e privacidade dos dados dos clientes. O software busca profissionalizar a recepção, reduzindo o ruído ambiental e garantindo uma experiência mais humanizada tanto para os tutores quanto para os animais. Com foco na eficiência operacional, a solução facilita a organização de grandes redes hospitalares por meio de um painel administrativo intuitivo.',
+    image: 'product-painel-pet',
+    link: 'http://painelpet.web.app/'
   }
 ];
 
