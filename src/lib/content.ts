@@ -95,6 +95,13 @@ export const products: Product[] = [
     description: 'O Kroz ADM é uma plataforma de gestão empresarial projetada para centralizar o controle financeiro, operacional e fiscal de uma organização. O sistema oferece ferramentas completas para o monitoramento de fluxo de caixa, registro de receitas e automação do processo de compras e cotações. Através de uma interface intuitiva, os usuários podem gerenciar múltiplas unidades de negócio, configurar permissões de acesso personalizadas e acompanhar indicadores de desempenho em tempo real. A estrutura de custos é escalável, cobrando uma mensalidade base para a matriz e valores reduzidos para cada filial adicionada. Em suma, a solução busca simplificar a administração cotidiana e fornecer dados estratégicos para facilitar a tomada de decisão dos gestores.',
     image: 'product-kroz-adm',
     link: 'https://krozadm.com.br/'
+  },
+  {
+    name: 'Torneio de Pesca',
+    summary: 'Aprenda a pescar com o especialista Ricardo Kuboda. Cursos práticos para iniciantes, focados em técnica e resultados.',
+    description: 'No RK Fishing, a experiência de Ricardo Kuboda vai além das telas do YouTube. Especialista em peixes de água doce, Ricardo dedica-se agora a formar a nova geração de pescadores através de cursos especializados para iniciantes. Com uma didática clara e focada na prática, ele ensina o "passo a passo" para quem quer começar do jeito certo na pesca esportiva, evitando erros comuns e garantindo as primeiras grandes fisgadas. Se você busca técnica, ética no pesque e solte e resultados reais, o conteúdo de Ricardo Kuboda é o seu guia definitivo.',
+    image: 'product-torneio-pesca',
+    link: 'https://wa.me/5511996451315?text=Ol%C3%A1!%20Tenho%20interesse%20no%20curso%20Torneio%20de%20Pesca%20e%20gostaria%20de%20saber%20mais.'
   }
 ];
 

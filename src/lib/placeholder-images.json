@@ -71,6 +71,12 @@
       "description": "Image representing the Kroz Adm platform",
       "imageUrl": "/krozadm.png",
       "imageHint": "management platform"
+    },
+    {
+      "id": "product-torneio-pesca",
+      "description": "Image for Torneio de Pesca",
+      "imageUrl": "/teamrk.png",
+      "imageHint": "fishing tournament"
     }
   ]
 }
