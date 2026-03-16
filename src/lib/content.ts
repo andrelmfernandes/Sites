@@ -66,7 +66,20 @@ export interface Product {
     link: string;
 }
 
-export const products: Product[] = [];
+export const products: Product[] = [
+  {
+    name: 'Pray-In-Out',
+    description: 'Sistema de gestão de ponto eletrônico para empresas, com reconhecimento facial e geolocalização. Simplifique a gestão de horas e garanta a conformidade com a legislação trabalhista.',
+    image: 'product-pray-in-out',
+    link: '#'
+  },
+  {
+    name: 'Shop-Pray',
+    description: 'Plataforma de e-commerce completa e personalizável para o seu negócio. Venda online com facilidade, integre com seus sistemas e ofereça a melhor experiência de compra aos seus clientes.',
+    image: 'product-shop-pray',
+    link: '#'
+  }
+];
 
 export interface TeamMember {
   name: string;

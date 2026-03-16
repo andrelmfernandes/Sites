@@ -47,6 +47,18 @@
       "description": "Image for the about us section",
       "imageUrl": "https://images.unsplash.com/photo-1543269865-cbf427effbad?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx0ZWFtJTIwY29sbGFib3JhdGlvbnxlbnwwfHx8fDE3NjY5NzU4NDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "team collaboration"
+    },
+    {
+      "id": "product-pray-in-out",
+      "description": "Image representing a time clock and management system",
+      "imageUrl": "https://picsum.photos/seed/pray-in-out/600/600",
+      "imageHint": "management system"
+    },
+    {
+      "id": "product-shop-pray",
+      "description": "Image representing an e-commerce platform",
+      "imageUrl": "https://picsum.photos/seed/shop-pray/600/600",
+      "imageHint": "ecommerce platform"
     }
   ]
 }
