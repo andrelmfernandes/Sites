@@ -22,6 +22,10 @@ export function ProductsSection() {
         Autoplay({ delay: 20000, stopOnInteraction: true })
     );
 
+    if (products.length === 0) {
+        return null;
+    }
+
   return (
     <section id="products" className="py-20 md:py-28 bg-card">
       <div className="container mx-auto">
