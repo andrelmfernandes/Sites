@@ -105,8 +105,8 @@ export const products: Product[] = [
   },
   {
     name: 'Fishing Masters',
-    summary: 'Plataforma completa para entusiastas da pesca esportiva.',
-    description: 'Uma descrição detalhada sobre o produto Fishing Masters será adicionada em breve. Entre em contato para mais informações.',
+    summary: 'O Fishing Masters é uma plataforma digital completa voltada para a gestão e o engajamento na pesca esportiva.',
+    description: 'O Fishing Masters é uma plataforma digital completa voltada para a gestão e o engajamento na pesca esportiva. O sistema integra funcionalidades de rede social com ferramentas administrativas, permitindo que o usuário tenha o controle total de sua jornada no esporte. Principais Recursos: Gestão de Capturas: Registro detalhado de atividades e histórico de conquistas. Ecossistema Competitivo: Acesso a rankings oficiais, torneios e clubes exclusivos. Análise de Dados: Dashboards com estatísticas de desempenho personalizadas. Rede de Parceiros: Localizador de pesqueiros e benefícios comerciais (descontos). Perfil do Atleta: Espaço individual para gestão de dados e networking na comunidade.',
     image: 'product-fishing-masters',
     link: 'https://wa.me/5511996451315?text=Ol%C3%A1!%20Tenho%20interesse%20no%20produto%20Fishing%20Masters%20e%20gostaria%20de%20saber%20mais.'
   }
