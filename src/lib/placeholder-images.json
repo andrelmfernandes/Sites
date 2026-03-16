@@ -73,8 +73,8 @@
       "imageHint": "management platform"
     },
     {
-      "id": "product-torneio-pesca",
-      "description": "Image for Torneio de Pesca",
+      "id": "product-team-rk",
+      "description": "Image for Team RK",
       "imageUrl": "/teamrk.png",
       "imageHint": "fishing tournament"
     }

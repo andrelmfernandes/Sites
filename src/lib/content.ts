@@ -97,11 +97,11 @@ export const products: Product[] = [
     link: 'https://krozadm.com.br/'
   },
   {
-    name: 'Torneio de Pesca',
+    name: 'Team RK',
     summary: 'Aprenda a pescar com o especialista Ricardo Kuboda. Cursos práticos para iniciantes, focados em técnica e resultados.',
     description: 'No RK Fishing, a experiência de Ricardo Kuboda vai além das telas do YouTube. Especialista em peixes de água doce, Ricardo dedica-se agora a formar a nova geração de pescadores através de cursos especializados para iniciantes. Com uma didática clara e focada na prática, ele ensina o "passo a passo" para quem quer começar do jeito certo na pesca esportiva, evitando erros comuns e garantindo as primeiras grandes fisgadas. Se você busca técnica, ética no pesque e solte e resultados reais, o conteúdo de Ricardo Kuboda é o seu guia definitivo.',
-    image: 'product-torneio-pesca',
-    link: 'https://wa.me/5511996451315?text=Ol%C3%A1!%20Tenho%20interesse%20no%20curso%20Torneio%20de%20Pesca%20e%20gostaria%20de%20saber%20mais.'
+    image: 'product-team-rk',
+    link: 'https://wa.me/5511996451315?text=Ol%C3%A1!%20Tenho%20interesse%20no%20curso%20Team%20RK%20e%20gostaria%20de%20saber%20mais.'
   }
 ];
 
