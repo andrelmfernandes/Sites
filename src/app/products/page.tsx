@@ -26,13 +26,13 @@ export default function ProductsPage() {
                 return (
                   <Card key={product.name} className="flex flex-col overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1 group">
                     {productImage && (
-                      <div className="aspect-w-16 aspect-h-9 overflow-hidden">
+                      <div className="aspect-square flex items-center justify-center p-8 bg-muted/20 overflow-hidden">
                         <Image
                           src={productImage.imageUrl}
                           alt={product.name}
                           width={400}
-                          height={225}
-                          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                          height={400}
+                          className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
                           data-ai-hint={productImage.imageHint}
                         />
                       </div>
