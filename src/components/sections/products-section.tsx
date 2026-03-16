@@ -54,13 +54,13 @@ export function ProductsSection() {
                     <Card className="overflow-hidden">
                       <div className="grid md:grid-cols-2 items-center">
                         {productImage && (
-                          <div className="aspect-video md:aspect-square overflow-hidden">
+                          <div className="aspect-video md:aspect-square flex items-center justify-center p-8 bg-muted/20 overflow-hidden">
                             <Image
                               src={productImage.imageUrl}
                               alt={product.name}
                               width={600}
                               height={600}
-                              className="w-full h-full object-cover"
+                              className="w-full h-full object-contain"
                               data-ai-hint={productImage.imageHint}
                             />
                           </div>
