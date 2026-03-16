@@ -16,6 +16,7 @@ const whatsappUrl = `https://wa.me/5511996451315?text=${whatsappMessage}`;
 const navItems = [
   { href: '/', label: 'Início' },
   { href: '/services', label: 'Serviços' },
+  { href: '/products', label: 'Produtos' },
   { href: '/about', label: 'Sobre Nós' },
   { href: '/blog', label: 'Blog' },
   { href: '/analyzer', label: 'Analisador de Tendências' },

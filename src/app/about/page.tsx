@@ -1,4 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
 
 export default function AboutPage() {
   return (
@@ -39,11 +41,14 @@ export default function AboutPage() {
       
       <section className="py-20 md:py-28 bg-card">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
+          <div className="text-center">
             <h2 className="text-3xl md:text-4xl font-bold">Conheça Nossos Produtos</h2>
-            <p className="text-lg text-muted-foreground mt-2 max-w-2xl mx-auto">
-              Em Atualização.
+            <p className="text-lg text-muted-foreground mt-2 max-w-2xl mx-auto mb-8">
+              Explore as soluções que desenvolvemos para enfrentar desafios complexos e impulsionar a inovação.
             </p>
+            <Button asChild size="lg" className="transition-transform hover:scale-105">
+                <Link href="/products">Ver produtos</Link>
+            </Button>
           </div>
         </div>
       </section>
