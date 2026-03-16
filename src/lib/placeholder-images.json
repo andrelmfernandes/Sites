@@ -77,6 +77,12 @@
       "description": "Image for Team RK",
       "imageUrl": "/teamrk.png",
       "imageHint": "fishing tournament"
+    },
+    {
+      "id": "product-fishing-masters",
+      "description": "Image for Fishing Masters product",
+      "imageUrl": "/generica.png",
+      "imageHint": "fishing product"
     }
   ]
 }

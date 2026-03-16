@@ -102,6 +102,13 @@ export const products: Product[] = [
     description: 'No RK Fishing, a experiência de Ricardo Kuboda vai além das telas do YouTube. Especialista em peixes de água doce, Ricardo dedica-se agora a formar a nova geração de pescadores através de cursos especializados para iniciantes. Com uma didática clara e focada na prática, ele ensina o "passo a passo" para quem quer começar do jeito certo na pesca esportiva, evitando erros comuns e garantindo as primeiras grandes fisgadas. Se você busca técnica, ética no pesque e solte e resultados reais, o conteúdo de Ricardo Kuboda é o seu guia definitivo.',
     image: 'product-team-rk',
     link: 'https://wa.me/5511996451315?text=Ol%C3%A1!%20Tenho%20interesse%20no%20curso%20Team%20RK%20e%20gostaria%20de%20saber%20mais.'
+  },
+  {
+    name: 'Fishing Masters',
+    summary: 'Plataforma completa para entusiastas da pesca esportiva.',
+    description: 'Uma descrição detalhada sobre o produto Fishing Masters será adicionada em breve. Entre em contato para mais informações.',
+    image: 'product-fishing-masters',
+    link: 'https://wa.me/5511996451315?text=Ol%C3%A1!%20Tenho%20interesse%20no%20produto%20Fishing%20Masters%20e%20gostaria%20de%20saber%20mais.'
   }
 ];
 
