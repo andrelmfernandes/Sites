@@ -73,7 +73,7 @@ export const products: Product[] = [
     summary: 'Plataforma digital para gestão de jornada e presença, focada em automatizar as rotinas de RH e garantir segurança jurídica.',
     description: 'O RH Lite é uma plataforma digital para gestão de jornada e presença, focada em automatizar as rotinas de RH e garantir segurança jurídica. Funcionalidades incluem: controle operacional com ponto eletrônico e gestão de escalas, administração de justificativas e banco de horas, uso de IA para gerar arquivos fiscais, e geração de relatórios para folha de pagamento. O objetivo é otimizar processos, aumentar a transparência e reduzir riscos trabalhistas. A contratação é baseada em licenciamento mais um valor mensal por usuário ativo.',
     image: 'product-rh-lite',
-    link: '#'
+    link: 'https://wa.me/5511996451315?text=Ol%C3%A1!%20Tenho%20interesse%20no%20produto%20RH%20LITE%20e%20gostaria%20de%20saber%20mais.'
   },
   {
     name: 'StudioCar',
