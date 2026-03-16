@@ -63,7 +63,7 @@
     {
       "id": "product-studiocar",
       "description": "Image representing the StudioCar platform",
-      "imageUrl": "https://picsum.photos/seed/studiocar/600/600",
+      "imageUrl": "/studiocar-logo.png",
       "imageHint": "management platform"
     }
   ]
